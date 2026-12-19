@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-app: #0e0d0c;
+  --bg-sidebar: #141210;
+  --bg-surface: #1b1815;
+  --bg-surface-elevated: #231f1b;
+  --bg-input: #171412;
+  --bg-hover: rgba(248, 198, 152, 0.08);
+  --bg-code: #12100e;
+  --border-subtle: rgba(255, 232, 210, 0.09);
+  --border-strong: rgba(255, 224, 194, 0.18);
+  --text-primary: #f6f1ea;
+  --text-secondary: #bcb1a4;
+  --text-muted: #84796d;
+  --accent: #f09a64;
+  --accent-strong: #e47d43;
+  --accent-soft: #f9c79b;
+  --accent-glow: rgba(240, 154, 100, 0.24);
+  --accent-tint: rgba(240, 154, 100, 0.12);
+  --user-bubble: #28221c;
+  --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --bg-app: #f9f6f1;
+  --bg-sidebar: #f2ede5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #faf6f0;
+  --bg-input: #ffffff;
+  --bg-hover: rgba(212, 107, 52, 0.08);
+  --bg-code: #f3eee7;
+  --border-subtle: rgba(45, 34, 24, 0.09);
+  --border-strong: rgba(45, 34, 24, 0.18);
+  --text-primary: #201a15;
+  --text-secondary: #5c5146;
+  --text-muted: #8c7f72;
+  --accent: #d46b34;
+  --accent-strong: #bc5723;
+  --accent-soft: #9e471b;
+  --accent-glow: rgba(212, 107, 52, 0.2);
+  --accent-tint: rgba(212, 107, 52, 0.1);
+  --user-bubble: #efe7dc;
+  --shadow-soft: 0 10px 30px rgba(32, 26, 21, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Custom ultra-clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 160, 140, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 154, 100, 0.42);
+}
+
+/* Safe area helpers for mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Voice orb gentle breathing & pulse animations */
+@keyframes shinne-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes shinne-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes shinne-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-shinne-breathe {
+  animation: shinne-breathe 3.2s ease-in-out infinite;
+}
+
+.animate-shinne-ripple {
+  animation: shinne-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-shinne-float {
+  animation: shinne-float 3.8s ease-in-out infinite;
+}
